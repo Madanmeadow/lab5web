@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Club Membership</title>
+
+  <style>
+
+    .selected {
+      text-decoration: line-through;
+      font-style: italic;
+      color: gray;
+    }
+
+    input {
+      width: 100%;
+      padding: 5px;
+      margin: 5px 5px 5px 0px;
+      box-sizing: border-box;
+    }
+
+  </style>
+
+</head>
+<body>
+
+<h1>club</h1>
+
+<h2>Add Students</h2>
+
+<label for="student-name">Student Name</label><input id="student-name" name="student-name">
+<br>
+<label for="student-id">Student ID</label><input id="student-id" name="student-id">
+<br>
+<label for="student-gpa">Student GPA</label><input id="student-gpa" name="student-gpa" type="number">
+<br>
+<button id="add-student">Add Student</button>
+
+<h2>Student List</h2>
+
+<p>There are
+  <span id="student-count"></span>
+  student(s) in the club.</p>
+
+<ul id="student-list">
+</ul>
+
+<script>
+
+  let addButton = document.querySelector('#add-student')
+  let studentList = document.querySelector('#student-list')
+  let studentCount = document.querySelector('#student-count')
+
+  studentCount.textContent = "0"
+
+  addButton.addEventListener('click', function () {
+
+    // get values from inputs
+    let name = document.querySelector('#student-name').value.trim()
+    let id = document.querySelector('#student-id').value.trim()
+    let gpa = document.querySelector('#student-gpa').value.trim()
+
+    // simple validation
+    if (name === '' || id === '' || gpa === '') {
+      alert('Please complete all fields')
+      return
+    }
+
+    // create a new list item
+    let li = document.createElement('li')
+    li.textContent = name + " (ID: " + id + ") GPA: " + gpa
+
+    // click to toggle selected class
+    li.addEventListener('click', function () {
+      li.classList.toggle('selected')
+    })
+
+    // add to the list
+    studentList.appendChild(li)
+
+    // update student count
+    studentCount.textContent = studentList.children.length
+
+    // clear fields
+    document.querySelector('#student-name').value = ''
+    document.querySelector('#student-id').value = ''
+    document.querySelector('#student-gpa').value = ''
+  })
+
+</script>
+
+</body>
+</html>
